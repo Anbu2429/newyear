@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/newyear/static/css/main.04f4e616.css",
+    "main.js": "/newyear/static/js/main.9d28a375.js",
+    "static/js/453.e1984728.chunk.js": "/newyear/static/js/453.e1984728.chunk.js",
+    "index.html": "/newyear/index.html",
+    "main.04f4e616.css.map": "/newyear/static/css/main.04f4e616.css.map",
+    "main.9d28a375.js.map": "/newyear/static/js/main.9d28a375.js.map",
+    "453.e1984728.chunk.js.map": "/newyear/static/js/453.e1984728.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.04f4e616.css",
+    "static/js/main.9d28a375.js"
+  ]
+}
