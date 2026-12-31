@@ -1,4 +1,3 @@
-
 import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
@@ -50,7 +49,10 @@ function LoveMessage() {
   const [playing, setPlaying] = useState(false);
   const [vibrating, setVibrating] = useState(false);
 
-  // Heartbeat audio
+  // Correct heartbeat audio path for GitHub Pages
+  const heartbeatAudio = `${process.env.PUBLIC_URL}/sounds/heartbeat.mp3`;
+
+  // Heartbeat audio control
   const toggleHeartbeat = async () => {
     const audio = audioRef.current;
 
@@ -68,6 +70,7 @@ function LoveMessage() {
         setPlaying(true);
       } catch (error) {
         console.error("Unable to play heartbeat:", error);
+        setPlaying(false);
       }
     }
   };
@@ -103,11 +106,15 @@ function LoveMessage() {
       {/* Heartbeat audio */}
       <audio
         ref={audioRef}
-        src="/sounds/heartbeat.mp3"
+        src={heartbeatAudio}
         loop
         preload="auto"
         onPause={() => setPlaying(false)}
         onPlay={() => setPlaying(true)}
+        onError={() => {
+          console.error("Heartbeat audio failed to load:", heartbeatAudio);
+          setPlaying(false);
+        }}
       />
 
       {/* Floating stars */}
