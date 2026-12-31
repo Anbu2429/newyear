@@ -1,0 +1,346 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.heartbeat-page {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+
+  background: radial-gradient(
+    circle at center,
+    #4a102b 0%,
+    #21091e 50%,
+    #090510 100%
+  );
+
+  color: white;
+}
+
+/* Floating stars */
+.stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stars span {
+  position: absolute;
+  color: #ffd6eb;
+  font-size: 16px;
+  opacity: 0.5;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* Floating hearts */
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-hearts span {
+  position: absolute;
+  bottom: -50px;
+  font-size: 20px;
+  opacity: 0;
+  animation: floatHeart 9s linear infinite;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.6;
+  }
+
+  85% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* Background heartbeat */
+.heart-background {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.big-heart {
+  color: #ff1744;
+  font-size: clamp(220px, 42vw, 480px);
+
+  filter:
+    drop-shadow(0 0 15px #ff1744)
+    drop-shadow(0 0 40px #ff1744)
+    drop-shadow(0 0 85px #ff0055);
+
+  opacity: 0.22;
+  transform-origin: center;
+}
+
+/* Main content */
+.heartbeat-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.small-heart {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.heartbeat-content h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 800;
+  color: #fff;
+
+  text-shadow: 0 0 18px #ff4d91;
+
+  margin-bottom: 18px;
+}
+
+.heartbeat-description {
+  font-size: 18px;
+  color: #ffe0ed;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* Audio and vibration controls */
+.controls-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.sound-button,
+.vibration-button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sound-button {
+  background: linear-gradient(
+    45deg,
+    #ff1744,
+    #ff69a6
+  );
+
+  box-shadow: 0 0 25px rgba(255, 23, 68, 0.55);
+}
+
+.vibration-button {
+  background: linear-gradient(
+    45deg,
+    #9c27b0,
+    #e040fb
+  );
+
+  box-shadow: 0 0 25px rgba(224, 64, 251, 0.4);
+}
+
+.vibration-button.active {
+  background: linear-gradient(
+    45deg,
+    #e91e63,
+    #ff4081
+  );
+
+  box-shadow: 0 0 30px rgba(255, 64, 129, 0.7);
+}
+
+.sound-button:hover,
+.vibration-button:hover {
+  filter: brightness(1.15);
+}
+
+/* Love letter card */
+.love-letter {
+  position: relative;
+  margin: 55px auto 25px;
+  max-width: 760px;
+  padding: 45px 40px;
+
+  border: 1px solid rgba(255, 190, 220, 0.35);
+  border-radius: 25px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 105, 166, 0.08)
+  );
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 0 30px rgba(255, 20, 90, 0.16),
+    inset 0 0 25px rgba(255, 255, 255, 0.04);
+
+  text-align: center;
+}
+
+/* Letter decoration */
+.letter-decoration {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.love-letter h2 {
+  color: #ffb6d5;
+  font-size: clamp(23px, 4vw, 32px);
+  font-weight: 700;
+  margin-bottom: 18px;
+
+  text-shadow: 0 0 15px rgba(255, 105, 166, 0.5);
+}
+
+.letter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto 28px;
+  color: #ff8fbd;
+  font-size: 27px;
+}
+
+.letter-divider::before,
+.letter-divider::after {
+  content: "";
+  width: 80px;
+  height: 1px;
+  background: rgba(255, 143, 189, 0.5);
+  margin: 0 15px;
+}
+
+/* Romantic message */
+.love-letter p {
+  white-space: pre-line;
+  color: #fff0f6;
+  font-size: 17px;
+  line-height: 2.1;
+  letter-spacing: 0.3px;
+  text-align: center;
+  margin: 0;
+}
+
+/* Letter ending */
+.letter-ending {
+  margin-top: 30px;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255, 190, 220, 0.2);
+
+  color: #ff9ec5;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  text-shadow: 0 0 15px #ff4d91;
+}
+
+/* Bottom message */
+.bottom-text {
+  margin-top: 35px;
+  color: #ffd0e3;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .heartbeat-page {
+    padding: 30px 12px;
+  }
+
+  .heartbeat-content {
+    padding: 25px 5px;
+  }
+
+  .heartbeat-content h1 {
+    font-size: 29px;
+  }
+
+  .heartbeat-description {
+    font-size: 15px;
+  }
+
+  .big-heart {
+    font-size: 260px;
+  }
+
+  .controls-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .sound-button,
+  .vibration-button {
+    width: 100%;
+    max-width: 280px;
+    font-size: 14px;
+  }
+
+  .love-letter {
+    margin-top: 40px;
+    padding: 30px 18px;
+  }
+
+  .love-letter h2 {
+    font-size: 23px;
+  }
+
+  .love-letter p {
+    font-size: 15px;
+    line-height: 2;
+  }
+
+  .letter-ending {
+    font-size: 18px;
+  }
+}
