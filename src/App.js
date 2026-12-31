@@ -1,4 +1,3 @@
-
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -7,7 +6,7 @@ import LoveMessage from "./pages/LoveMessage";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/newyear">
       <Routes>
         <Route path="/" element={<LoveLogin />} />
         <Route path="/love-message" element={<LoveMessage />} />
